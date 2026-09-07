@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("algopath-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Objects &amp; Data Model concept — AlgoPath. A full explanation, usage guide, common mistakes, and runnable terminal examples for a single Python object-model concept." />
+  <title>Objects &amp; Data Model — AlgoPath</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="fundamentals.css" />
+  <link rel="stylesheet" href="oop.css" />
+</head>
+<body data-page-category="python-objects">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand-area">
+        <a href="index.html" class="brand-logo" aria-label="AlgoPath Home">
+          <img src="images/logo-mark.png" alt="" class="brand-mark">
+          <span class="brand-name">AlgoPath</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Page Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="python-objects.html" class="nav-link">← Objects &amp; Data Model</a></li>
+        </ul>
+      </nav>
+      <div class="cat-switch">
+        <span class="cat-switch-label">Switch</span>
+        <a href="python-basics.html" class="cat-switch-link" title="Python Basics">
+          <img src="images/python.png" alt="Python Basics">
+        </a>
+        <a href="applications.html" class="cat-switch-link" title="App Development">
+          <img src="images/application.png" alt="Application Development">
+        </a>
+        <a href="user-interface.html" class="cat-switch-link" title="User Interface">
+          <img src="images/ui.png" alt="User Interface">
+        </a>
+        <a href="ai.html" class="cat-switch-link" title="Artificial Intelligence">
+          <img src="images/ai.png" alt="Artificial Intelligence">
+        </a>
+        <a href="cyber-security.html" class="cat-switch-link" title="Cyber Security">
+          <img src="images/cyber-security.png" alt="Cyber Security">
+        </a>
+        <a href="data-analysis.html" class="cat-switch-link" title="Data Analysis">
+          <img src="images/data-analysis.png" alt="Data Analysis">
+        </a>
+        <a href="concept-fusion.html" class="cat-switch-link" title="Concept Fusion">
+          <img src="images/Concept.png" alt="Concept Fusion">
+        </a>
+        <a href="concept-clarity.html" class="cat-switch-link" title="Concept Clarity">
+          <img src="images/clean-code.png" alt="Concept Clarity">
+        </a>
+      </div>
+      <!-- ============================================================
+           Theme toggle — premium animated moon/sun switch.
+           One SVG, no images, no dependencies. All motion is CSS
+           (transitions + keyframes), driven by the data-theme="light"
+           attribute on <html> plus a couple of short-lived classes
+           theme.js adds/removes around each click. Tunable colors and
+           timing live in style.css — search for "Theme toggle —
+           premium animated" / the ".theme-toggle" section.
+           ============================================================ -->
+      <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch to light theme">
+        <span class="ttg-glow" aria-hidden="true"></span>
+        <svg class="ttg-svg" viewBox="0 0 40 40" width="20" height="20" aria-hidden="true" focusable="false">
+          <!-- 3 stars, dark mode only, each twinkling on its own cycle -->
+          <g class="ttg-stars">
+            <path class="ttg-star" style="--star-duration:2.6s;--star-delay:0s" d="M8 9.4 8.8 11.6 11 12.4 8.8 13.2 8 15.4 7.2 13.2 5 12.4 7.2 11.6Z"></path>
+            <path class="ttg-star" style="--star-duration:3.1s;--star-delay:.6s" d="M31.5 7.6 32.1 9.2 33.7 9.8 32.1 10.4 31.5 12 30.9 10.4 29.3 9.8 30.9 9.2Z"></path>
+            <path class="ttg-star" style="--star-duration:2.8s;--star-delay:1.1s" d="M30 25.6 30.5 26.9 31.8 27.4 30.5 27.9 30 29.2 29.5 27.9 28.2 27.4 29.5 26.9Z"></path>
+          </g>
+          <!-- 8 sun rays, collapsed for the moon, bloomed for the sun -->
+          <g class="ttg-rays">
+            <rect class="ttg-ray" style="--ray-angle:0deg;--ray-delay:0ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:45deg;--ray-delay:20ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:90deg;--ray-delay:40ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:135deg;--ray-delay:60ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:180deg;--ray-delay:80ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:225deg;--ray-delay:60ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:270deg;--ray-delay:40ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:315deg;--ray-delay:20ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+          </g>
+          <!-- Moon/sun disc: .ttg-core minus the .ttg-mask-circle "bite".
+               Sliding the bite circle off-canvas turns the crescent into
+               a full disc — that slide is the whole moon<->sun morph. -->
+          <mask id="ttgCrescentMask" maskUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="40" height="40" fill="#fff"></rect>
+            <circle class="ttg-mask-circle" cx="24.5" cy="15.5" r="7.4" fill="#000"></circle>
+          </mask>
+          <circle class="ttg-core" cx="20" cy="20" r="8" mask="url(#ttgCrescentMask)"></circle>
+          <!-- Sparkle burst, plays once per click in either direction -->
+          <g class="ttg-particles">
+            <circle class="ttg-particle" style="--dx:15px;--dy:-4px;--p-delay:0ms" cx="20" cy="20" r="1.1"></circle>
+            <circle class="ttg-particle" style="--dx:10px;--dy:11px;--p-delay:40ms" cx="20" cy="20" r="0.9"></circle>
+            <circle class="ttg-particle" style="--dx:-13px;--dy:-6px;--p-delay:20ms" cx="20" cy="20" r="1"></circle>
+            <circle class="ttg-particle" style="--dx:-9px;--dy:12px;--p-delay:70ms" cx="20" cy="20" r="0.8"></circle>
+            <circle class="ttg-particle" style="--dx:2px;--dy:-15px;--p-delay:50ms" cx="20" cy="20" r="1"></circle>
+            <circle class="ttg-particle" style="--dx:-2px;--dy:15px;--p-delay:10ms" cx="20" cy="20" r="0.9"></circle>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cat-levels-section" id="concept">
+      <div class="container">
+        <!-- Detail view (filled by concept.js from ?id=<id>) -->
+        <article class="fc-detail" id="fc-detail"></article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <h3 class="footer-logo">AlgoPath</h3>
+        <p class="footer-statement">
+          Learn Python through interactive step-by-step lessons, execution tracing,
+          and progressive challenges. Build real programming intuition one level at a time.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-heading">Categories</h4>
+        <ul class="footer-list">
+          <li><a href="python-basics.html">🐍 Python Basics</a></li>
+          <li><a href="applications.html">⚙️ App Development</a></li>
+          <li><a href="user-interface.html">🎨 User Interface</a></li>
+          <li><a href="ai.html">🤖 Artificial Intelligence</a></li>
+          <li><a href="cyber-security.html">🔐 Cyber Security</a></li>
+          <li><a href="data-analysis.html">📊 Data Analysis</a></li>
+          <li><a href="concept-fusion.html">🧬 Concept Fusion</a></li>
+          <li><a href="concept-clarity.html">💠 Concept Clarity</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4 class="footer-heading">Navigate</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="python-fundamentals.html">Python Fundamentals</a></li>
+          <li><a href="python-objects.html">Objects &amp; Data Model</a></li>
+          <li><a href="python-objects.html#concepts">All Concepts</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="oop-data.js"></script>
+  <script src="oop-concept.js"></script>
+  <script src="chat-tutor.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

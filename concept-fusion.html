@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("algopath-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Concept Fusion – AlgoPath. Restore ECHO Station, a derelict relay station dark for eleven years, one Python concept at a time — every level fuses a new concept into the same continuously evolving program." />
+  <title>Concept Fusion – AlgoPath</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Concept Fusion theme: fuchsia / cyan ── */
+    :root {
+      --accent-primary:   #d946ef;
+      --accent-secondary: #22d3ee;
+      --accent-tertiary:  #f0abfc;
+      --border-color:     rgba(217, 70, 239, 0.18);
+      --border-strong:    rgba(217, 70, 239, 0.38);
+      --glow-primary:     0 0 0 1px rgba(217,70,239,0.08), 0 0 22px rgba(217,70,239,0.20);
+      --glow-secondary:   0 0 0 1px rgba(34,211,238,0.12), 0 0 24px rgba(34,211,238,0.16);
+      --gradient-primary: linear-gradient(135deg, #d946ef 0%, #22d3ee 100%);
+      --gradient-secondary: linear-gradient(135deg, rgba(217,70,239,0.12), rgba(34,211,238,0.14));
+      --gradient-hero:
+        radial-gradient(circle at top right, rgba(217,70,239,0.22), transparent 32%),
+        radial-gradient(circle at top left,  rgba(34,211,238,0.16), transparent 30%),
+        linear-gradient(180deg, #12071a 0%, #150a20 36%, #0e1420 100%);
+    }
+    .cat-switch-link.is-active {
+      border-color: #d946ef;
+      box-shadow: 0 0 14px rgba(217,70,239,0.32);
+    }
+    /* Concept Fusion — light theme (same fuchsia/teal identity, deepened for contrast) */
+    [data-theme="light"] {
+      --accent-primary:   #a21caf;
+      --accent-secondary: #0e7490;
+      --accent-tertiary:  #c026d3;
+      --border-color:     rgba(162, 28, 175, 0.16);
+      --border-strong:    rgba(162, 28, 175, 0.3);
+      --glow-primary:     0 0 0 1px rgba(162,28,175,0.12), 0 0 22px rgba(162,28,175,0.14);
+      --glow-secondary:   0 0 0 1px rgba(14,116,144,0.12), 0 0 24px rgba(14,116,144,0.14);
+      --gradient-primary: linear-gradient(135deg, #a21caf 0%, #0e7490 100%);
+      --gradient-secondary: linear-gradient(135deg, rgba(162,28,175,0.08), rgba(14,116,144,0.1));
+      --gradient-hero:
+        radial-gradient(circle at top right, rgba(162,28,175,0.12), transparent 32%),
+        radial-gradient(circle at top left,  rgba(14,116,144,0.1), transparent 30%),
+        linear-gradient(180deg, #fbf7fb 0%, #f7eef8 36%, #f4ebf6 100%);
+    }
+    [data-theme="light"] .cat-switch-link.is-active {
+      border-color: #a21caf;
+      box-shadow: 0 0 14px rgba(162,28,175,0.3);
+    }
+  </style>
+</head>
+<body data-page-category="concept-fusion">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand-area">
+        <a href="index.html" class="brand-logo" aria-label="AlgoPath Home">
+          <img src="images/logo-mark.png" alt="" class="brand-mark">
+          <span class="brand-name">AlgoPath</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Page Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">← Home</a></li>
+          <li><a href="#levels" class="nav-link">Levels</a></li>
+          <li><a href="#playground" class="nav-link">Playground</a></li>
+          <li><a href="#challenges" class="nav-link">Challenges</a></li>
+          <li><a href="#progress" class="nav-link">Progress</a></li>
+        </ul>
+      </nav>
+      <div class="cat-switch">
+        <span class="cat-switch-label">Switch</span>
+        <a href="python-basics.html" class="cat-switch-link" title="Python Basics">
+          <img src="images/python.png" alt="Python Basics">
+        </a>
+        <a href="applications.html" class="cat-switch-link" title="App Development">
+          <img src="images/application.png" alt="Application Development">
+        </a>
+        <a href="user-interface.html" class="cat-switch-link" title="User Interface">
+          <img src="images/ui.png" alt="User Interface">
+        </a>
+        <a href="ai.html" class="cat-switch-link" title="Artificial Intelligence">
+          <img src="images/ai.png" alt="Artificial Intelligence">
+        </a>
+        <a href="cyber-security.html" class="cat-switch-link" title="Cyber Security">
+          <img src="images/cyber-security.png" alt="Cyber Security">
+        </a>
+        <a href="data-analysis.html" class="cat-switch-link" title="Data Analysis">
+          <img src="images/data-analysis.png" alt="Data Analysis">
+        </a>
+        <a href="concept-fusion.html" class="cat-switch-link is-active" title="Concept Fusion">
+          <img src="images/Concept.png" alt="Concept Fusion">
+        </a>
+        <a href="concept-clarity.html" class="cat-switch-link" title="Concept Clarity">
+          <img src="images/clean-code.png" alt="Concept Clarity">
+        </a>
+      </div>
+      <!-- ============================================================
+           Theme toggle — premium animated moon/sun switch.
+           One SVG, no images, no dependencies. All motion is CSS
+           (transitions + keyframes), driven by the data-theme="light"
+           attribute on <html> plus a couple of short-lived classes
+           theme.js adds/removes around each click. Tunable colors and
+           timing live in style.css — search for "Theme toggle —
+           premium animated" / the ".theme-toggle" section.
+           ============================================================ -->
+      <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch to light theme">
+        <span class="ttg-glow" aria-hidden="true"></span>
+        <svg class="ttg-svg" viewBox="0 0 40 40" width="20" height="20" aria-hidden="true" focusable="false">
+          <!-- 3 stars, dark mode only, each twinkling on its own cycle -->
+          <g class="ttg-stars">
+            <path class="ttg-star" style="--star-duration:2.6s;--star-delay:0s" d="M8 9.4 8.8 11.6 11 12.4 8.8 13.2 8 15.4 7.2 13.2 5 12.4 7.2 11.6Z"></path>
+            <path class="ttg-star" style="--star-duration:3.1s;--star-delay:.6s" d="M31.5 7.6 32.1 9.2 33.7 9.8 32.1 10.4 31.5 12 30.9 10.4 29.3 9.8 30.9 9.2Z"></path>
+            <path class="ttg-star" style="--star-duration:2.8s;--star-delay:1.1s" d="M30 25.6 30.5 26.9 31.8 27.4 30.5 27.9 30 29.2 29.5 27.9 28.2 27.4 29.5 26.9Z"></path>
+          </g>
+          <!-- 8 sun rays, collapsed for the moon, bloomed for the sun -->
+          <g class="ttg-rays">
+            <rect class="ttg-ray" style="--ray-angle:0deg;--ray-delay:0ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:45deg;--ray-delay:20ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:90deg;--ray-delay:40ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:135deg;--ray-delay:60ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:180deg;--ray-delay:80ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:225deg;--ray-delay:60ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:270deg;--ray-delay:40ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+            <rect class="ttg-ray" style="--ray-angle:315deg;--ray-delay:20ms" x="18.9" y="1.4" width="2.2" height="5" rx="1.1"></rect>
+          </g>
+          <!-- Moon/sun disc: .ttg-core minus the .ttg-mask-circle "bite".
+               Sliding the bite circle off-canvas turns the crescent into
+               a full disc — that slide is the whole moon<->sun morph. -->
+          <mask id="ttgCrescentMask" maskUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="40" height="40" fill="#fff"></rect>
+            <circle class="ttg-mask-circle" cx="24.5" cy="15.5" r="7.4" fill="#000"></circle>
+          </mask>
+          <circle class="ttg-core" cx="20" cy="20" r="8" mask="url(#ttgCrescentMask)"></circle>
+          <!-- Sparkle burst, plays once per click in either direction -->
+          <g class="ttg-particles">
+            <circle class="ttg-particle" style="--dx:15px;--dy:-4px;--p-delay:0ms" cx="20" cy="20" r="1.1"></circle>
+            <circle class="ttg-particle" style="--dx:10px;--dy:11px;--p-delay:40ms" cx="20" cy="20" r="0.9"></circle>
+            <circle class="ttg-particle" style="--dx:-13px;--dy:-6px;--p-delay:20ms" cx="20" cy="20" r="1"></circle>
+            <circle class="ttg-particle" style="--dx:-9px;--dy:12px;--p-delay:70ms" cx="20" cy="20" r="0.8"></circle>
+            <circle class="ttg-particle" style="--dx:2px;--dy:-15px;--p-delay:50ms" cx="20" cy="20" r="1"></circle>
+            <circle class="ttg-particle" style="--dx:-2px;--dy:15px;--p-delay:10ms" cx="20" cy="20" r="0.9"></circle>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+
+    <!-- Category Hero -->
+    <section class="cat-hero-section">
+      <div class="container cat-hero-inner">
+
+        <span class="cat-hero-icon-large">
+          <img src="images/Concept.png" alt="Concept Fusion">
+        </span>
+
+        <h1 class="cat-hero-title">Concept Fusion</h1>
+
+        <p class="cat-hero-desc">
+          One program. Every concept in Python. Zero throwaway code. ECHO Station has
+          been dark for eleven years — across 83 levels you bring it back online,
+          one concept at a time, and every level fuses ONE new idea into the exact
+          same continuously evolving program. Lists feed loops, loops feed functions,
+          functions feed classes, classes feed decorators, decorators feed async/await…
+          until the whole station runs as a single living program again.
+        </p>
+
+        <div class="cat-hero-meta">
+          <span class="cat-hero-count" data-level-count="concept-fusion">83 Levels</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Levels Row -->
+    <section class="cat-levels-section" id="levels">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Concept Fusion</p>
+          <h2 class="section-title">Fuse Concept After Concept</h2>
+          <p class="section-description">
+            Complete each level to unlock the next. Every new level adds one new
+            concept to ALL the previous ones — the same station, coming back to life.
+          </p>
+        </div>
+        <div class="level-category" data-category="concept-fusion">
+          <div class="category-header">
+            <div class="category-navigation">
+              <button class="category-arrow category-arrow-left"
+                data-scroll-target="concept-fusion-grid"
+                data-direction="left">◀</button>
+              <button class="category-arrow category-arrow-right"
+                data-scroll-target="concept-fusion-grid"
+                data-direction="right">▶</button>
+            </div>
+          </div>
+          <div class="levels-row" id="concept-fusion-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lesson Playground -->
+    <section class="demo-section" id="playground">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Interactive Lesson</p>
+          <h2 class="section-title">Watch the Fusion Happen</h2>
+          <p class="section-description">
+            Click a level above to load it here, then step through each line and watch
+            how the new concept plugs into the ones you already fused in.
+          </p>
+        </div>
+        <div class="demo-layout">
+          <article class="lesson-panel">
+            <div class="panel-header">
+              <div class="lesson-header-text">
+                <h3 class="panel-title">Select a level above to begin</h3>
+                <span class="lesson-tag">Concept Fusion</span>
+              </div>
+              <button class="btn btn-secondary" id="copy-code-btn" type="button">Copy Code</button>
+            </div>
+
+            <div class="code-display-box" aria-label="Python Code Display">
+              <div class="code-display-topbar">
+                <span class="window-dot dot-red"></span>
+                <span class="window-dot dot-yellow"></span>
+                <span class="window-dot dot-green"></span>
+                <span class="code-filename">echo_station.py</span>
+              </div>
+              <pre class="python-code"><code></code></pre>
+              <div class="vsc-terminal" id="code-output-section" style="display:none;">
+                <div class="vsc-terminal-bar">
+                  <div class="vsc-terminal-tabs">
+                    <span class="vsc-terminal-dot vsc-dot-red"></span>
+                    <span class="vsc-terminal-dot vsc-dot-yellow"></span>
+                    <span class="vsc-terminal-dot vsc-dot-green"></span>
+                    <span class="vsc-terminal-tab-label">TERMINAL</span>
+                  </div>
+                  <span class="vsc-terminal-cmd">python&nbsp;echo_station.py</span>
+                </div>
+                <div class="vsc-terminal-body">
+                  <div class="vsc-terminal-prompt-row">
+                    <span class="vsc-term-ps">PS</span>
+                    <span class="vsc-term-path">&nbsp;C:\AlgoPath&gt;</span>
+                    <span class="vsc-term-cmd">&nbsp;python echo_station.py</span>
+                  </div>
+                  <div class="vsc-terminal-output" id="output-value"></div>
+                  <div class="vsc-terminal-cursor-row">
+                    <span class="vsc-term-ps">PS</span>
+                    <span class="vsc-term-path">&nbsp;C:\AlgoPath&gt;</span>
+                    <span class="vsc-terminal-cursor">▌</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-progress-wrap">
+              <div class="step-progress-bar" id="step-progress-bar">
+                <div class="step-progress-fill" id="step-progress-fill"></div>
+              </div>
+              <span class="step-counter" id="step-counter">Ready</span>
+            </div>
+
+            <div class="lesson-controls">
+              <button class="btn btn-primary" id="run-code-btn">Run Code</button>
+              <button class="btn btn-outline" id="prev-level-btn">Previous Level</button>
+              <button class="btn btn-secondary" id="prev-step-btn">← Prev Step</button>
+              <button class="btn btn-secondary" id="next-step-btn">Next Step →</button>
+              <button class="btn btn-outline" id="next-level-btn">Next Level</button>
+            </div>
+            <p class="keyboard-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to step through the code</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Challenges -->
+    <section class="challenges-section" id="challenges">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Fusion Challenges</p>
+          <h2 class="section-title">Extend the Fusion Yourself</h2>
+          <p class="section-description">
+            Each level ends with a challenge that pushes the newest concept deeper
+            into ECHO Station — the final one asks you to start a fusion creation of your own.
+          </p>
+        </div>
+        <div class="challenges-grid"></div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="progress-section" id="progress">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Your Progress</p>
+          <h2 class="section-title">Track Your Learning</h2>
+          <p class="section-description">
+            Follow ECHO Station's revival — every completed level is one more concept fused in.
+          </p>
+        </div>
+        <div class="progress-layout">
+          <article class="progress-card xp-card">
+            <h3 class="progress-title">XP Progress</h3>
+            <div class="xp-bar-wrapper">
+              <div class="xp-bar"><div class="xp-fill" style="width:0%;"></div></div>
+              <p class="xp-text">0 XP earned</p>
+            </div>
+          </article>
+          <article class="progress-card stats-card">
+            <h3 class="progress-title">Learning Stats</h3>
+            <div class="stats-grid">
+              <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Total Levels</span></div>
+              <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Unlocked</span></div>
+              <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Remaining</span></div>
+              <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Completed</span></div>
+            </div>
+          </article>
+          <article class="progress-card unlock-card">
+            <h3 class="progress-title">Unlock Status</h3>
+            <p class="unlock-text">Complete each level to unlock the next one.</p>
+          </article>
+          <article class="progress-card badges-card">
+            <h3 class="progress-title">Earned Badges</h3>
+            <div class="badges-grid"><div class="badge-item">Start learning to earn badges</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <h3 class="footer-logo">AlgoPath</h3>
+        <p class="footer-statement">
+          Learn Python through interactive step-by-step lessons, execution tracing,
+          and progressive challenges. Build real programming intuition one level at a time.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-heading">Categories</h4>
+        <ul class="footer-list">
+          <li><a href="python-basics.html">🐍 Python Basics</a></li>
+          <li><a href="applications.html">⚙️ App Development</a></li>
+          <li><a href="user-interface.html">🎨 User Interface</a></li>
+          <li><a href="ai.html">🤖 Artificial Intelligence</a></li>
+          <li><a href="cyber-security.html">🔐 Cyber Security</a></li>
+          <li><a href="data-analysis.html">📊 Data Analysis</a></li>
+          <li><a href="concept-fusion.html">🧬 Concept Fusion</a></li>
+          <li><a href="concept-clarity.html">💠 Concept Clarity</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4 class="footer-heading">Navigate</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#levels">Levels</a></li>
+          <li><a href="#playground">Playground</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#progress">Progress</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Level data: one file per category. Edit these to change questions. -->
+  <script src="levels/python-basics.js"></script>
+  <script src="levels/applications.js"></script>
+  <script src="levels/user-interface.js"></script>
+  <script src="levels/artificial-intelligence.js"></script>
+  <script src="levels/cyber-security.js"></script>
+  <script src="levels/data-analysis.js"></script>
+  <script src="levels/concept-fusion.js"></script>
+  <script src="levels/concept-clarity.js"></script>
+  <script src="script.js"></script>
+  <script src="chat-tutor.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
